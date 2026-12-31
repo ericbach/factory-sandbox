@@ -2,49 +2,49 @@
 
 ## Goal & Scope
 
-Provide a callable JavaScript operation that accepts two integer values and returns their sum.
+Provide a reusable JavaScript operation that accepts two integer numbers and returns their sum. The supplied work item has no acceptance criteria beyond its description.
 
 In scope:
 
-- Define and implement a reusable `add(a, b)` function.
-- Cover valid integer addition and invalid inputs with automated tests.
+- Implement a callable `add(a, b)` function.
+- Add automated coverage for successful addition and input/result boundaries.
 
-No user interface, command-line interface, persistence, decimal arithmetic, or external integration is requested by the work item.
+No user interface, command-line interface, persistence, decimal arithmetic, or external integration is specified.
 
 ## Technical Design
 
 ### Affected JavaScript modules
 
-The repository currently has no JavaScript source files, package manifest, or test setup. The following files are proposed for the implementation:
+The repository snapshot contains only a README and factory configuration; it has no JavaScript source, package manifest, or test setup. Proposed files are:
 
-- `src/add.js` — export a pure `add(a, b)` function. Validate both operands as JavaScript safe integers (`Number.isSafeInteger`) before adding. Return the sum if it is also a safe integer. Throw `TypeError` for operands outside the accepted input type/range and `RangeError` if the sum is outside the safe-integer range.
-- `test/add.test.js` — automated unit tests for valid sums, invalid operands, and an out-of-range result. Use the test runner and module format selected when the project’s JavaScript runtime is established.
+- `src/add.js` — export a pure `add(a, b)` function. Require both operands to be JavaScript safe integers, add them, and return the result when it is also a safe integer. Reject operands that are not safe integers with `TypeError`; reject a sum outside the safe-integer range with `RangeError`.
+- `test/add.test.js` — test valid sums, invalid operands, and an out-of-range result using the project’s chosen JavaScript test runner.
 
-The function has no side effects. The work item does not identify a caller, public API convention, module system, runtime, or test runner; the proposed paths and interface are therefore provisional.
+The operation is synchronous and has no side effects. The exact export syntax, module system, runtime, and test runner remain to be selected when JavaScript project infrastructure is established. No existing module can be identified for integration in this repository snapshot.
 
 ### Verification approach
 
-Automated tests should cover positive values, zero, negative values, and mixed signs. They should also cover fractional, non-numeric, and unsafe integer operands, plus a pair of safe integer operands whose sum exceeds the safe-integer range. Run the tests in the project’s configured JavaScript environment. The current repository snapshot does not define a test command or runtime, so implementation must establish these before selecting the exact verification command.
+Automated tests should cover positive values, zero, negative values, and mixed signs. They should verify rejection of fractional, non-numeric, and unsafe-integer operands, as well as rejection when two individually safe operands produce an unsafe sum. Run these tests using the JavaScript runtime and test command established for the project.
 
 ## Acceptance Criteria
 
-- Given two safe integer operands whose sum is also safe, `add(a, b)` returns their exact sum.
-- Automated tests cover positive, zero, negative, and mixed-sign additions.
-- Automated tests verify that fractional, non-numeric, and unsafe integer operands are rejected with `TypeError`.
-- Automated tests verify that an unsafe result is rejected with `RangeError`.
+- For two safe integer operands whose sum is safe, `add(a, b)` returns the exact sum.
+- Automated tests cover positive, zero, negative, and mixed-sign addition.
+- Automated tests verify that fractional, non-numeric, and unsafe-integer operands are rejected with `TypeError`.
+- Automated tests verify that a result outside the safe-integer range is rejected with `RangeError`.
 - The automated tests pass in the project’s configured JavaScript environment.
 
 ## Sandbox Validation
 
-- Run the automated unit tests in the project’s configured JavaScript environment and confirm valid addition and validation behavior.
-- Confirm sandbox validation includes both an input rejection case and a result outside the safe-integer range.
-- No sandbox-specific command or JavaScript environment is present in the repository snapshot; record the selected runtime and test command as part of implementation setup.
+- Run the automated unit tests in the configured JavaScript environment.
+- Confirm the tests exercise at least one invalid-input rejection and an out-of-range sum.
+- The current snapshot provides no sandbox-specific command, runtime, or test setup; implementation should record and use the selected runtime and test command.
 
 ## Open Questions & Assumptions
 
-- **Assumption:** The requested capability is a reusable JavaScript function because the work item does not name a user interface or calling component.
-- **Assumption:** “Integer” means a JavaScript safe integer so results can be represented exactly. The requested numeric range is unspecified.
-- **Assumption:** Invalid operands produce `TypeError`, and a sum outside the safe-integer range produces `RangeError`; the work item does not define error behavior.
-- **Assumption:** `src/add.js` and `test/add.test.js` are suitable locations. No existing source layout, module format, runtime, or test convention is available to confirm them.
-- No acceptance criteria, comments, or revision feedback were included in the supplied work item snapshot.
+- **Assumption:** A reusable JavaScript function is the intended interface; the work item does not identify a caller or interface.
+- **Assumption:** “Integer” means JavaScript safe integer, and exact representation is required. The requested numeric range is otherwise unspecified.
+- **Assumption:** Invalid operands produce `TypeError`, and sums outside the safe-integer range produce `RangeError`; the work item does not define error behavior.
+- **Assumption:** `src/add.js` and `test/add.test.js` are suitable paths. The repository has no source layout, package manifest, module convention, runtime, or test runner to confirm them.
+- The supplied snapshot contains no acceptance criteria, comments, or revision feedback.
 - No project skills were found.
